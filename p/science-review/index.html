@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทบทวนวิทยาศาสตร์ ป.6 | สอบประเมินผลครั้งที่ 2</title>
+<style>
+:root{--bg:#eef0fb;--side:rgba(255,255,255,.72);--card:#fff;--tx:#1c1e3f;--mu:#62668c;--ac:#4f46e5;--ac2:#7c3aed;--bd:#dfe2f5;--ok:#15803d;--no:#be123c;--soft:#eef0ff;--sh:0 6px 24px rgba(60,60,140,.10)}
+:root[data-t=dark]{--bg:#0e0f1f;--side:rgba(26,27,52,.75);--card:#181a33;--tx:#ecedff;--mu:#a0a4cf;--ac:#8b8cff;--ac2:#b093ff;--bd:#2b2e54;--ok:#4ade80;--no:#fb7185;--soft:#23264a;--sh:0 6px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai","Thonburi","Leelawadee UI",system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.75;font-size:17px}
+#app{display:flex;min-height:100vh}
+nav{width:272px;flex:none;background:var(--side);backdrop-filter:blur(18px);border-right:1px solid var(--bd);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font-size:18px;margin:4px 10px 14px;line-height:1.4}
+nav small{display:block;color:var(--mu);font-weight:400;font-size:13px}
+nav a{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;color:var(--tx);text-decoration:none;font-size:15px;cursor:pointer}
+nav a:hover{background:var(--soft)}
+nav a.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+nav .g{margin:14px 12px 4px;font-size:13px;color:var(--mu)}
+nav .dot{margin-left:auto;font-size:13px}
+main{flex:1;min-width:0;padding:26px clamp(14px,4vw,44px);max-width:980px}
+.top{display:none}
+h2{font-size:28px;margin:0 0 6px;line-height:1.35}
+h3{font-size:20px;margin:22px 0 6px}
+.en{color:var(--ac);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px 20px;box-shadow:var(--sh);margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;cursor:pointer;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:9px 16px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;cursor:pointer}
+button.sec{background:var(--soft);color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+input[type=number],input[type=search]{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:130px}
+input[type=search]{width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.sc{overflow-x:auto}
+.bar{height:12px;background:var(--soft);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .6s}
+.f{font-size:22px;background:var(--soft);padding:10px 16px;border-radius:14px;display:inline-block;margin:6px 0}
+.note{border-left:5px solid var(--ac2);background:var(--soft);padding:10px 14px;border-radius:10px;margin:10px 0}
+.warn{border-left-color:var(--no)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.lab{display:flex;gap:22px;flex-wrap:wrap}
+.plate{position:relative;width:150px;height:270px;background:#fafafa;border:2px solid #9aa;border-radius:6px;overflow:hidden;flex:none}
+.plate .sv{position:absolute;left:0;right:0;bottom:0;background:rgba(99,102,241,.18);border-top:2px dashed #6366f1;transition:height .3s}
+.plate .org{position:absolute;left:0;right:0;bottom:30px;border-top:1px solid #333}
+.sp{position:absolute;width:22px;height:14px;border-radius:50%;transition:bottom .3s}
+.tank{position:relative;width:170px;height:280px;border:3px solid #78909c;border-top:0;border-radius:0 0 12px 12px;flex:none;overflow:hidden}
+.tank .w{position:absolute;left:0;right:0;top:40px;bottom:0;background:rgba(56,189,248,.35)}
+.tank .o{position:absolute;left:65px;width:40px;height:40px;border-radius:8px;background:#f59e0b;border:2px solid #92400e}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--no);color:#fff}
+dialog{border:0;border-radius:20px;padding:22px;background:var(--card);color:var(--tx);box-shadow:var(--sh)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+@media(max-width:820px){nav{position:fixed;z-index:9;left:-290px;transition:left .25s;width:272px}nav.open{left:0}.top{display:flex;position:sticky;top:0;z-index:5;background:var(--side);backdrop-filter:blur(14px);padding:8px 12px;gap:10px;align-items:center;border-bottom:1px solid var(--bd)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="top"><button onclick="document.querySelector('nav').classList.toggle('open')" aria-label="เมนู">☰</button><b>ทบทวนวิทยาศาสตร์ ป.6</b></div>
+<div id="app"><nav id="nv"></nav><main id="mn"></main></div>
+<dialog id="dlg"><p>ต้องการล้างความคืบหน้า บุ๊กมาร์ก และประวัติคะแนนทั้งหมดหรือไม่?</p><div class="row"><button onclick="resetAll()">ล้างข้อมูล</button><button class="sec" onclick="dlg.close()">ยกเลิก</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+let S;try{S=JSON.parse(localStorage.getItem('sci6'))}catch(e){}
+S=S||{read:[],bm:[],hist:[],theme:null};
+const save=()=>{try{localStorage.setItem('sci6',JSON.stringify(S))}catch(e){}};
+document.documentElement.dataset.t=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+const num=id=>parseFloat($('#'+id).value);
+const fmt=x=>isFinite(x)?String(Math.round(x*100)/100):'-';
+
+/* ---------- เนื้อหา ---------- */
+const T=[
+{id:'d1',c:1,t:'การกลั่น (Distillation)',b:`
+<p>การกลั่นคือวิธีแยกสารที่ใช้ความแตกต่างของ <b>จุดเดือด</b> (boiling point) โดยต้มสารผสมให้เป็นไอ แล้วทำให้ไอเย็นลงกลับเป็นของเหลว (condensation) สารที่จุดเดือดต่ำกว่าจะกลายเป็นไอก่อน</p>
+<div class="sc"><table><tr><th>วิธีกลั่น</th><th>หลักการและขั้นตอน</th><th>ตัวอย่าง</th></tr>
+<tr><td><span class="en">Simple Distillation</span><br>การกลั่นธรรมดา</td><td>ใช้แยกของเหลวออกจากของแข็งที่ละลายอยู่ หรือแยกของเหลวที่จุดเดือดต่างกันมาก <br>① ต้มสารผสมในขวดกลั่น ② ไอของสารที่เดือดก่อนลอยเข้าเครื่องควบแน่น ③ ไอเย็นลงเป็นของเหลว ④ รองรับของเหลวที่ได้ (distillate)</td><td>ทำน้ำกลั่นจากน้ำเกลือ</td></tr>
+<tr><td><span class="en">Fractional Distillation</span><br>การกลั่นลำดับส่วน</td><td>ใช้แยกของเหลวที่จุดเดือด <b>ใกล้กัน</b> ต้องมีคอลัมน์แยกส่วน (fractionating column) ไอที่ลอยขึ้นจะควบแน่นและระเหยซ้ำหลายครั้ง ทำให้สารที่เดือดต่ำกว่าไปถึงยอดคอลัมน์ก่อน แล้วรองรับทีละส่วน</td><td>แยกเอทานอลออกจากน้ำ</td></tr>
+<tr><td><span class="en">Distillation Tower</span><br>หอกลั่นลำดับส่วน</td><td>เป็นการกลั่นลำดับส่วนขนาดใหญ่ในโรงงาน ใช้แยกน้ำมันดิบ (crude oil) ให้ไอร้อนเข้าที่ส่วนล่างของหอ ไอลอยขึ้นและเย็นลงตามความสูง สารที่จุดเดือดสูงควบแน่นที่ด้านล่าง สารที่จุดเดือดต่ำควบแน่นที่ด้านบน</td><td>แยกน้ำมันดิบเป็นแก๊สปิโตรเลียม น้ำมันเบนซิน น้ำมันก๊าด น้ำมันดีเซล</td></tr>
+<tr><td><span class="en">Steam Distillation</span><br>การกลั่นด้วยไอน้ำ</td><td>ใช้ไอน้ำร้อนผ่านพืชหรือสารที่ไม่ละลายน้ำ ไอน้ำพาสารหอมระเหยออกมา แล้วควบแน่นเป็นของเหลว 2 ชั้น จึงแยกด้วยกรวยแยก ใช้กับสารที่ทนความร้อนสูงไม่ได้</td><td>สกัดน้ำมันหอมระเหยจากตะไคร้ ใบเตย กลีบกุหลาบ</td></tr></table></div>
+<h3>หอกลั่นน้ำมันดิบ: แยกตามช่วงจุดเดือด</h3>
+<div class="card" style="font-size:15px">
+<div style="background:#bae6fd;color:#111;padding:6px 10px;border-radius:8px">บนสุด (จุดเดือดต่ำ): แก๊สปิโตรเลียม</div>
+<div style="background:#fde68a;color:#111;padding:6px 10px;border-radius:8px;margin-top:4px">น้ำมันเบนซิน</div>
+<div style="background:#fdba74;color:#111;padding:6px 10px;border-radius:8px;margin-top:4px">น้ำมันก๊าด</div>
+<div style="background:#f9a8a8;color:#111;padding:6px 10px;border-radius:8px;margin-top:4px">น้ำมันดีเซล</div>
+<div style="background:#a8a29e;color:#111;padding:6px 10px;border-radius:8px;margin-top:4px">ล่างสุด (จุดเดือดสูง): น้ำมันหล่อลื่น ไข และยางมะตอย</div></div>
+<div class="note"><b>ต่างกันอย่างไร?</b> กลั่นธรรมดา = จุดเดือดต่างกันมาก, กลั่นลำดับส่วน = จุดเดือดใกล้กัน, หอกลั่น = ระดับอุตสาหกรรม, กลั่นด้วยไอน้ำ = สารที่ไม่ทนความร้อนสูง</div>`},
+{id:'d2',c:1,t:'วิธีแยกสารอื่น ๆ',b:`
+<div class="sc"><table><tr><th>วิธี</th><th>หลักการ</th><th>ใช้เมื่อ / ตัวอย่าง</th></tr>
+<tr><td><span class="en">Solvent Extraction</span><br>การสกัดด้วยตัวทำละลาย</td><td>เลือกตัวทำละลายที่ละลายสารที่ต้องการได้ดี แต่ไม่ละลายสารอื่น</td><td>สกัดน้ำมันจากเมล็ดพืชด้วยตัวทำละลายอินทรีย์ สกัดสีจากใบไม้ด้วยเอทานอล</td></tr>
+<tr><td><span class="en">Separating Funnel</span><br>การใช้กรวยแยก</td><td>ของเหลวสองชนิดที่ไม่ผสมกันจะแยกเป็นสองชั้นตามความหนาแน่น เปิดก๊อกปล่อยชั้นล่างออก</td><td>แยกน้ำมันพืชกับน้ำ</td></tr>
+<tr><td><span class="en">Filtration</span><br>การกรอง</td><td>ใช้กระดาษกรองที่มีรูเล็ก ให้ของเหลวผ่านได้ แต่ของแข็งที่ไม่ละลายค้างอยู่</td><td>แยกทรายออกจากน้ำ แยกกากกาแฟ</td></tr>
+<tr><td><span class="en">Crystallization</span><br>การตกผลึก</td><td>ทำให้สารละลายอิ่มตัว ด้วยการระเหยน้ำหรือทำให้เย็นลง สารที่ละลายอยู่จะแยกตัวเป็นผลึก</td><td>ทำเกลือจากน้ำทะเล ทำน้ำตาลทรายจากน้ำอ้อย</td></tr></table></div>`},
+{id:'d3',c:1,t:'โครมาโทกราฟี (Chromatography)',init:chroInit,b:`
+<p><b class="en">Chromatography</b> (โครมาโทกราฟี) คือวิธีแยกสารผสมที่ใช้ความแตกต่างของการเคลื่อนที่ไปกับตัวทำละลายบนตัวดูดซับ เหมาะกับสารผสมปริมาณน้อย เช่น หมึกสีดำ</p>
+<ul><li><span class="en">Stationary Phase</span> (เฟสอยู่กับที่): วัสดุที่อยู่นิ่ง เช่น กระดาษกรอง</li>
+<li><span class="en">Mobile Phase</span> (เฟสเคลื่อนที่): ตัวทำละลายที่เคลื่อนที่ผ่านเฟสอยู่กับที่</li>
+<li><span class="en">Eluent</span> (ตัวทำละลายที่ใช้ชะ): ตัวทำละลายที่พาสารให้เคลื่อนที่</li>
+<li><span class="en">Adsorbent</span> (สารดูดซับ): สารที่ยึดสารอื่นไว้ที่ <b>ผิว</b> ของมัน</li>
+<li><span class="en">Chromatogram</span> (โครมาโทแกรม): ผลที่ได้ คือแถบหรือจุดสีที่แยกกัน</li></ul>
+<div class="note warn"><b>ระวังสับสน:</b> Adsorbent (สารดูดซับ) ยึดไว้ที่ผิว ส่วน Absorbent (สารดูดซึม) ดูดเข้าไปภายในเนื้อสาร ไม่ใช่คำเดียวกัน</div>
+<p><b>ทำไมสารเคลื่อนที่ไม่เท่ากัน?</b> สารที่ละลายในตัวทำละลายได้ดีและถูกตัวดูดซับยึดไว้น้อย จะเคลื่อนที่ไปได้ไกลกว่า</p>
+<h3>วิธีอ่านผลและคำนวณค่า Rf</h3>
+<div class="f">Rf = ระยะทางที่สารเคลื่อนที่ ÷ ระยะทางที่ตัวทำละลายเคลื่อนที่</div>
+<p>วัดทั้งสองระยะ <b>เริ่มจากเส้นเริ่มต้น (Origin)</b> สารวัดถึง <b>กึ่งกลางจุดสี</b> ตัวทำละลายวัดถึงแนวหน้าตัวทำละลาย (solvent front) ค่า Rf ไม่มีหน่วย และมีค่าตั้งแต่ 0 ถึง 1 ถ้าสารสองชนิดมีค่า Rf ต่างกัน แสดงว่าเป็นคนละสาร</p>
+<h3>ทดลองเอง</h3><div id="tool"></div>`},
+{id:'f1',c:2,t:'ปริมาณสเกลาร์และเวกเตอร์',b:`
+<p><span class="en">Scalar Quantity</span> (ปริมาณสเกลาร์) มีเฉพาะ <b>ขนาด</b> ส่วน <span class="en">Vector Quantity</span> (ปริมาณเวกเตอร์) มีทั้ง <b>ขนาดและทิศทาง</b></p>
+<div class="sc"><table><tr><th>สเกลาร์</th><th>เวกเตอร์</th></tr>
+<tr><td>Mass (มวล), Distance (ระยะทาง), Speed (อัตราเร็ว), Time (เวลา), Energy (พลังงาน)</td><td>Displacement (การกระจัด), Velocity (ความเร็ว), Acceleration (ความเร่ง), Force (แรง), Weight (น้ำหนัก)</td></tr>
+<tr><td>เช่น “5 กิโลกรัม” “20 เมตร”</td><td>เช่น “20 เมตร ไปทางทิศเหนือ” “แรง 10 N ทางขวา”</td></tr></table></div>
+<p>วิธีจำ: ถ้าต้องบอกว่า “ไปทางไหน” ด้วย แสดงว่าเป็นเวกเตอร์ วาดแทนด้วยลูกศร ความยาวลูกศรคือขนาด หัวลูกศรคือทิศทาง</p>`},
+{id:'f2',c:2,t:'มวล แรง และน้ำหนัก',init:wInit,b:`
+<ul><li><span class="en">Mass</span> (มวล): ปริมาณเนื้อของวัตถุ เป็นสเกลาร์ หน่วย kg ไม่เปลี่ยนตามสถานที่</li>
+<li><span class="en">Force</span> (แรง): การผลักหรือการดึง เป็นเวกเตอร์ หน่วย N (นิวตัน)</li>
+<li><span class="en">Weight</span> (น้ำหนัก): แรงที่โลกดึงวัตถุ เป็นเวกเตอร์ ทิศพุ่งลงสู่ศูนย์กลางโลก หน่วย N</li></ul>
+<div class="f">W = mg</div>
+<p>W คือน้ำหนัก (N), m คือมวล (kg), g คือความเร่งเนื่องจากแรงโน้มถ่วง ในบทเรียนนี้ใช้ g = 10 N/kg ดังนั้นมวล 1 kg มีน้ำหนักประมาณ 10 N</p>
+<div id="tool"></div>`},
+{id:'f3',c:2,t:'ระยะทางและการกระจัด',b:`
+<ul><li><span class="en">Distance</span> (ระยะทาง): ความยาวของ <b>เส้นทางทั้งหมด</b> ที่เคลื่อนที่ เป็นสเกลาร์</li>
+<li><span class="en">Displacement</span> (การกระจัด): ระยะ <b>ตรง</b> จากจุดเริ่มต้นถึงจุดสุดท้าย พร้อมทิศทาง เป็นเวกเตอร์</li></ul>
+<div class="card"><p><b>ตัวอย่าง:</b> เดินไปทางตะวันออก 3 m แล้วเลี้ยวไปทางเหนือ 4 m</p>
+<svg viewBox="0 0 260 150" width="260" role="img" aria-label="แผนภาพการเดิน"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#7c3aed"/></marker></defs>
+<line x1="30" y1="130" x2="150" y2="130" stroke="#4f46e5" stroke-width="3" marker-end="url(#ar)"/><line x1="150" y1="130" x2="150" y2="25" stroke="#4f46e5" stroke-width="3" marker-end="url(#ar)"/><line x1="30" y1="130" x2="146" y2="30" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="75" y="146" font-size="13" fill="currentColor">3 m ตะวันออก</text><text x="158" y="80" font-size="13" fill="currentColor">4 m เหนือ</text></svg>
+<p>ระยะทาง = 3 + 4 = <b>7 m</b><br>การกระจัด = เส้นประสีแดง ยาว 5 m ไปทางตะวันออกเฉียงเหนือ (คิดจากสามเหลี่ยมมุมฉาก 3-4-5)</p></div>
+<p>ถ้าเดินกลับมาจุดเริ่มต้น ระยะทางมีค่า แต่การกระจัดเป็น 0</p>`},
+{id:'f4',c:2,t:'อัตราเร็วและความเร็ว',init:sInit,b:`
+<ul><li><span class="en">Speed</span> (อัตราเร็ว): ระยะทางที่เคลื่อนที่ได้ใน 1 หน่วยเวลา เป็นสเกลาร์</li>
+<li><span class="en">Velocity</span> (ความเร็ว): การกระจัดใน 1 หน่วยเวลา และมีทิศทาง เป็นเวกเตอร์</li></ul>
+<div class="f">v = s ÷ t (s คือระยะทาง)</div><br><div class="f">เวกเตอร์ v = เวกเตอร์ s ÷ t (s คือการกระจัด)</div>
+<p>t คือเวลา (s หรือ h) หน่วยของ v คือ m/s หรือ km/h เปลี่ยนหน่วย: 1 m/s = 3.6 km/h</p>
+<div class="card"><b>ตัวอย่าง:</b> วิ่ง 100 m ใช้เวลา 20 s อัตราเร็ว = 100 ÷ 20 = 5 m/s</div>
+<div id="tool"></div>`},
+{id:'f5',c:2,t:'ความเร่งและความหน่วง',init:aInit,b:`
+<div class="f">เวกเตอร์ a = (เวกเตอร์ v<sub>f</sub> − เวกเตอร์ v<sub>i</sub>) ÷ Δt</div>
+<ul><li>a: <span class="en">Acceleration</span> (ความเร่ง) หน่วย m/s²</li><li>v<sub>i</sub>: <span class="en">Initial Velocity</span> (ความเร็วเริ่มต้น)</li><li>v<sub>f</sub>: <span class="en">Final Velocity</span> (ความเร็วสุดท้าย)</li><li>Δt: <span class="en">Change in Time</span> (ช่วงเวลาที่เปลี่ยนแปลง)</li></ul>
+<p>ถ้าความเร็วเพิ่มขึ้น ความเร่งเป็นบวก ถ้าความเร็วลดลง ความเร่งเป็นลบ เรียกว่า <span class="en">Deceleration</span> (ความหน่วง)</p>
+<div class="card"><b>ตัวอย่าง:</b> รถเริ่มจากหยุดนิ่ง ใน 5 s ความเร็วเป็น 20 m/s → a = (20 − 0) ÷ 5 = 4 m/s²</div>
+<div id="tool"></div>`},
+{id:'f6',c:2,t:'แรงเสียดทาน (Friction)',b:`
+<p><span class="en">Friction</span> (แรงเสียดทาน) คือแรงที่ต้านการเคลื่อนที่ระหว่างผิวสัมผัสของวัตถุสองชนิด <b>ทิศของแรงเสียดทานตรงข้ามกับทิศการเคลื่อนที่</b> (หรือทิศที่วัตถุพยายามจะเคลื่อนที่)</p>
+<ol><li><span class="en">Type of Surface</span> (ชนิดของพื้นผิว): พื้นผิวขรุขระมักมีแรงเสียดทานมากกว่าพื้นผิวเรียบ</li>
+<li><span class="en">Weight / Push Down Force</span> (น้ำหนักหรือแรงกด): เมื่อแรงกดตั้งฉากกับพื้นผิวเพิ่มขึ้น แรงเสียดทานมักเพิ่มขึ้นด้วย ภายใต้เงื่อนไขที่เหมาะสม</li></ol>
+<p><b>ตัวอย่างในชีวิตประจำวัน:</b> ยางรถมีดอกยางช่วยเกาะถนน ถูมือให้อุ่นเพราะเสียดสีกัน เบรกจักรยานชะลอล้อ ส่วนน้ำมันหล่อลื่นช่วยลดแรงเสียดทานในเครื่องยนต์</p>`},
+{id:'f7',c:2,t:'แรงพยุง (Buoyant Force)',init:bInit,b:`
+<p><span class="en">Buoyant Force</span> (แรงพยุง, F<sub>b</sub>) คือแรงที่ของเหลวดันวัตถุ <b>ขึ้น</b> ส่วนน้ำหนัก W ดึงวัตถุ <b>ลง</b> ผลของการเปรียบเทียบสองแรงนี้บอกว่าวัตถุลอยหรือจม ในบทเรียนนี้ใช้ความหนาแน่นของน้ำ = 1 g/cm³</p>
+<div class="sc"><table><tr><th>สถานการณ์</th><th>เงื่อนไขแรง</th><th>ความหนาแน่นวัตถุ</th></tr>
+<tr><td>Floating (ลอยตัว)</td><td>F<sub>b</sub> = W (ลอยนิ่ง)</td><td>น้อยกว่าน้ำ (&lt; 1 g/cm³)</td></tr>
+<tr><td>Sinking (จม)</td><td>F<sub>b</sub> &lt; W</td><td>มากกว่าน้ำ (&gt; 1 g/cm³)</td></tr>
+<tr><td>Rising (เคลื่อนที่ขึ้น)</td><td>F<sub>b</sub> &gt; W</td><td>น้อยกว่าน้ำ (&lt; 1 g/cm³) ขณะลอยขึ้นสู่ผิวน้ำ</td></tr>
+<tr><td>Suspended (ลอยอยู่กลางของเหลว)</td><td>F<sub>b</sub> = W</td><td>เท่ากับน้ำ (= 1 g/cm³)</td></tr></table></div>
+<div id="tool"></div>`}
+];
+
+/* ---------- เครื่องมือ Interactive ---------- */
+function chroInit(){
+ const sub=[['เหลือง','#facc15',.8],['แดง','#ef4444',.55],['น้ำเงิน','#3b82f6',.3]];
+ $('#tool').innerHTML=`<div class="card lab"><div class="plate" id="pl"><div class="sv" id="sv"></div><div class="org"></div>${sub.map((s,i)=>`<div class="sp" id="sp${i}" style="left:${20+i*45}px;background:${s[1]}"></div>`).join('')}</div>
+ <div style="flex:1;min-width:220px"><label>ระดับตัวทำละลาย: <b id="dv"></b> cm<br><input type="range" id="dr" min="0" max="8" step=".5" value="0" style="width:100%"></label>
+ <div class="sc"><table><tr><th>สาร</th><th>ระยะสาร</th><th>ระยะตัวทำละลาย</th><th>Rf</th></tr>${sub.map((s,i)=>`<tr><td>${s[0]}</td><td id="a${i}"></td><td id="b${i}"></td><td id="r${i}"></td></tr>`).join('')}</table></div>
+ <p style="font-size:14px;color:var(--mu)">เส้นขีดดำคือเส้นเริ่มต้น (Origin) ลากแถบเลื่อนเพื่อให้ตัวทำละลายเคลื่อนที่ขึ้น</p></div></div>`;
+ const upd=()=>{const d=num('dr');$('#dv').textContent=d;$('#sv').style.height=(30+d*25)+'px';
+  sub.forEach((s,i)=>{const dist=s[2]*d;$('#sp'+i).style.bottom=(30+dist*25-7)+'px';$('#a'+i).textContent=fmt(dist)+' cm';$('#b'+i).textContent=d+' cm';$('#r'+i).textContent=d>0?fmt(dist/d):'-'})};
+ $('#dr').oninput=upd;upd();
+}
+function wInit(){$('#tool').innerHTML=`<div class="card"><b>เครื่องคำนวณน้ำหนัก</b><div class="row">มวล <input type="number" id="m" value="5" min="0"> kg <b id="o"></b></div></div>`;
+ $('#m').oninput=()=>$('#o').textContent='→ W = '+fmt(num('m')*10)+' N';$('#m').oninput()}
+function sInit(){$('#tool').innerHTML=`<div class="card"><b>เครื่องคำนวณอัตราเร็ว</b><div class="row">ระยะทาง <input type="number" id="s" value="100"> m เวลา <input type="number" id="t" value="20"> s <b id="o"></b></div></div>`;
+ const u=()=>{const v=num('s')/num('t');$('#o').textContent='→ v = '+fmt(v)+' m/s ('+fmt(v*3.6)+' km/h)'};$('#s').oninput=$('#t').oninput=u;u()}
+function aInit(){$('#tool').innerHTML=`<div class="card"><b>เครื่องคำนวณความเร่ง</b><div class="row">v<sub>i</sub> <input type="number" id="vi" value="0"> m/s v<sub>f</sub> <input type="number" id="vf" value="20"> m/s Δt <input type="number" id="t" value="5"> s</div><p><b id="o"></b></p></div>`;
+ const u=()=>{const a=(num('vf')-num('vi'))/num('t');$('#o').textContent='a = '+fmt(a)+' m/s² '+(a<0?'(ความหน่วง: ความเร็วลดลง)':a>0?'(ความเร็วเพิ่มขึ้น)':'')};$('#vi').oninput=$('#vf').oninput=$('#t').oninput=u;u()}
+let bt;
+function bInit(){$('#tool').innerHTML=`<div class="card lab"><div class="tank"><div class="w"></div><div class="o" id="ob"></div></div><div style="flex:1;min-width:210px"><label>ความหนาแน่นวัตถุ: <b id="dv"></b> g/cm³<br><input type="range" id="de" min=".2" max="2" step=".1" value=".6" style="width:100%"></label><p><button onclick="drop()">ปล่อยวัตถุ</button></p><p><b id="st"></b></p><p style="font-size:14px;color:var(--mu)">ความหนาแน่นของน้ำ = 1 g/cm³ ลองเลือกค่าน้อยกว่า เท่ากับ และมากกว่า 1</p></div></div>`;
+ $('#de').oninput=()=>{clearInterval(bt);$('#dv').textContent=num('de');$('#ob').style.top='120px';$('#st').textContent='กดปล่อยวัตถุเพื่อดูผล'};$('#de').oninput()}
+function drop(){clearInterval(bt);const d=num('de'),o=$('#ob'),st=$('#st');
+ if(Math.abs(d-1)<.01){o.style.top='120px';st.textContent='Suspended: ลอยอยู่กลางน้ำ F_b = W';return}
+ let y=d<1?240:45;o.style.top=y+'px';
+ bt=setInterval(()=>{if(d<1){y-=3;if(y<=d*40){y=d*40;clearInterval(bt);st.textContent='Floating: ลอยนิ่งที่ผิวน้ำ F_b = W'}else st.textContent='Rising: กำลังลอยขึ้น F_b > W'}
+  else{y+=3;if(y>=240){y=240;clearInterval(bt);st.textContent='Sinking: จมถึงก้นภาชนะ (ขณะจม F_b < W)'}else st.textContent='Sinking: กำลังจม F_b < W'}o.style.top=y+'px'},30)}
+
+/* ---------- สูตร / คำศัพท์ ---------- */
+const FM=[['น้ำหนัก','W = mg','W น้ำหนัก (N), m มวล (kg), g = 10 N/kg','m = 3 kg → W = 3 × 10 = 30 N'],
+['อัตราเร็ว','v = s/t','s ระยะทาง (m), t เวลา (s)','s = 60 m, t = 12 s → v = 5 m/s'],
+['ความเร็ว','เวกเตอร์ v = เวกเตอร์ s/t','s การกระจัด (m) พร้อมทิศ, t เวลา (s)','การกระจัด 40 m ทิศเหนือ ใน 8 s → 5 m/s ทิศเหนือ'],
+['ความเร่ง','เวกเตอร์ a = (เวกเตอร์ vf − เวกเตอร์ vi)/Δt','vi ความเร็วเริ่มต้น, vf ความเร็วสุดท้าย (m/s), Δt เวลา (s)','vi = 2, vf = 12, Δt = 5 → a = 2 m/s²'],
+['โครมาโทกราฟี','Rf = ระยะทางสาร / ระยะทางตัวทำละลาย','วัดจากเส้นเริ่มต้น ไม่มีหน่วย','สาร 3 cm, ตัวทำละลาย 6 cm → Rf = 0.5'],
+['ความหนาแน่นน้ำ','1 g/cm³','ใช้เทียบการลอยและจม','วัตถุ 0.8 g/cm³ → ลอย']];
+const GL=[['Distillation','การกลั่น','แยกสารด้วยจุดเดือดที่ต่างกัน'],['Fractional Distillation','การกลั่นลำดับส่วน','กลั่นสารที่จุดเดือดใกล้กัน'],['Steam Distillation','การกลั่นด้วยไอน้ำ','ใช้ไอน้ำพาสารหอมระเหยออกมา'],['Solvent Extraction','การสกัดด้วยตัวทำละลาย','ใช้ตัวทำละลายดึงสารที่ต้องการ'],['Separating Funnel','กรวยแยก','แยกของเหลวที่ไม่ผสมกัน'],['Filtration','การกรอง','แยกของแข็งไม่ละลายออกจากของเหลว'],['Crystallization','การตกผลึก','แยกสารที่ละลายให้เป็นผลึก'],['Chromatography','โครมาโทกราฟี','แยกสารผสมด้วยการเคลื่อนที่ไปกับตัวทำละลาย'],['Adsorbent','สารดูดซับ','ยึดสารไว้ที่ผิว (ไม่ใช่ Absorbent)'],['Eluent','ตัวทำละลายที่ใช้ชะ','พาสารให้เคลื่อนที่'],['Stationary Phase','เฟสอยู่กับที่','วัสดุที่อยู่นิ่ง'],['Mobile Phase','เฟสเคลื่อนที่','ตัวทำละลายที่เคลื่อนที่'],['Scalar','สเกลาร์','มีแต่ขนาด'],['Vector','เวกเตอร์','มีขนาดและทิศทาง'],['Displacement','การกระจัด','ระยะตรงจากจุดเริ่มต้นถึงจุดสุดท้ายพร้อมทิศ'],['Velocity','ความเร็ว','การกระจัดต่อหน่วยเวลา'],['Acceleration','ความเร่ง','การเปลี่ยนความเร็วต่อหน่วยเวลา'],['Deceleration','ความหน่วง','ความเร่งที่ทำให้ความเร็วลดลง'],['Friction','แรงเสียดทาน','แรงต้านการเคลื่อนที่ที่ผิวสัมผัส'],['Buoyant Force','แรงพยุง','แรงที่ของเหลวดันวัตถุขึ้น']];
+
+/* ---------- ข้อสอบ ---------- */
+const QB=[
+['คำศัพท์','Adsorbent หมายถึงข้อใด',['สารดูดซับ ยึดสารไว้ที่ผิว','สารดูดซึม','ตัวทำละลาย','สารที่ระเหยง่าย'],0,'Adsorbent คือสารดูดซับ ส่วน Absorbent คือสารดูดซึม'],
+['คำศัพท์','Mobile Phase ในโครมาโทกราฟีคือข้อใด',['กระดาษกรอง','ตัวทำละลายที่เคลื่อนที่','เส้นเริ่มต้น','จุดสี'],1,'Mobile Phase คือเฟสเคลื่อนที่ ได้แก่ตัวทำละลาย'],
+['ปรนัย','ต้องการทำน้ำกลั่นจากน้ำเกลือ ควรใช้วิธีใด',['การกรอง','การกลั่นธรรมดา','กรวยแยก','โครมาโทกราฟี'],1,'เกลือละลายในน้ำ กรองไม่ได้ ต้องกลั่น น้ำกลายเป็นไอแล้วควบแน่น'],
+['ปรนัย','การแยกน้ำมันดิบเป็นน้ำมันเบนซินและดีเซลใช้อะไร',['หอกลั่นลำดับส่วน','การตกผลึก','การกรอง','กรวยแยก'],0,'ใช้หอกลั่นลำดับส่วน แยกตามช่วงจุดเดือด'],
+['ถูกหรือผิด','กรวยแยกใช้แยกของเหลวที่ผสมเป็นเนื้อเดียวกัน',['ถูก','ผิด'],1,'กรวยแยกใช้กับของเหลวที่ไม่ผสมกันและแยกเป็นสองชั้น'],
+['ปรนัย','น้ำมันหอมระเหยจากตะไคร้ แยกด้วยวิธีใดเหมาะที่สุด',['การกลั่นด้วยไอน้ำ','การกรอง','การตกผลึก','การทำให้เย็น'],0,'สารหอมระเหยทนความร้อนสูงไม่ได้ จึงใช้ไอน้ำพาออกมา'],
+['โจทย์คำนวณ','สารเคลื่อนที่ 3 cm ตัวทำละลายเคลื่อนที่ 6 cm ค่า Rf เท่าไร',['0.5','2','3','18'],0,'Rf = 3 ÷ 6 = 0.5'],
+['ความเข้าใจ','การวัดระยะทางของสารในโครมาโทกราฟี วัดอย่างไร',['จากขอบกระดาษถึงขอบบน','จากเส้นเริ่มต้นถึงกึ่งกลางจุดสี','จากแนวหน้าตัวทำละลายถึงจุดสี','จากจุดสีถึงจุดสี'],1,'วัดจากเส้นเริ่มต้นถึงกึ่งกลางจุดสีของสาร'],
+['ปรนัย','ข้อใดเป็นปริมาณเวกเตอร์',['ระยะทาง','มวล','ความเร็ว','เวลา'],2,'ความเร็วมีขนาดและทิศทาง'],
+['ถูกหรือผิด','มวลมีหน่วยเป็นนิวตัน (N)',['ถูก','ผิด'],1,'มวลมีหน่วย kg ส่วนนิวตันเป็นหน่วยของแรงและน้ำหนัก'],
+['โจทย์คำนวณ','มวล 5 kg มีน้ำหนักกี่นิวตัน (g = 10 N/kg)',['5 N','15 N','50 N','0.5 N'],2,'W = mg = 5 × 10 = 50 N'],
+['โจทย์คำนวณ','วิ่ง 100 m ใน 20 s อัตราเร็วเท่าไร',['2 m/s','5 m/s','20 m/s','80 m/s'],1,'v = 100 ÷ 20 = 5 m/s'],
+['โจทย์คำนวณ','ความเร็วเปลี่ยนจาก 0 เป็น 20 m/s ใน 5 s ความเร่งเท่าไร',['4 m/s²','100 m/s²','15 m/s²','0.25 m/s²'],0,'a = (20 − 0) ÷ 5 = 4 m/s²'],
+['ความเข้าใจ','เดินไปตะวันออก 3 m แล้วเดินกลับตะวันตก 3 m การกระจัดเป็นเท่าไร',['6 m','3 m','0 m','−3 m'],2,'กลับมาที่จุดเริ่มต้น การกระจัดจึงเป็น 0 (ระยะทาง 6 m)'],
+['ปรนัย','วัตถุลอยนิ่งที่ผิวน้ำ ข้อใดถูก',['Fb > W','Fb < W','Fb = W','Fb = 0'],2,'ลอยนิ่งแปลว่าแรงสมดุลกัน Fb = W'],
+['ปรนัย','วัตถุความหนาแน่น 0.8 g/cm³ ใส่ในน้ำ จะเป็นอย่างไร',['จม','ลอย','ลอยกลางน้ำ','ละลาย'],1,'ความหนาแน่นน้อยกว่าน้ำ (1 g/cm³) จึงลอย'],
+['ถูกหรือผิด','พื้นผิวขรุขระมักมีแรงเสียดทานมากกว่าพื้นผิวเรียบ',['ถูก','ผิด'],0,'ผิวขรุขระสัมผัสกันมากกว่า จึงมักมีแรงเสียดทานมากกว่า'],
+['คำศัพท์','Displacement หมายถึงข้อใด',['ระยะทาง','การกระจัด','ความเร่ง','แรงพยุง'],1,'Displacement คือการกระจัด เป็นเวกเตอร์']];
+let Q=null;
+function startQ(){Q={l:[...QB].sort(()=>Math.random()-.5),i:0,s:0,w:[],done:false};showQ()}
+function showQ(){const m=$('#mn');
+ if(Q.i>=Q.l.length){const p=Math.round(Q.s/Q.l.length*100);S.hist.push({d:new Date().toLocaleDateString('th-TH'),s:Q.s,n:Q.l.length,p});S.last=p;save();nav();
+  m.innerHTML=`<h2>ผลการทำแบบทดสอบ</h2><div class="card"><p style="font-size:30px;margin:0">${Q.s} / ${Q.l.length} (${p}%)</p><div class="bar"><i style="width:${p}%"></i></div></div>
+  ${Q.w.length?`<h3>ข้อที่ตอบผิด</h3>`+Q.w.map(q=>`<div class="card"><b>${q[1]}</b><br>คำตอบที่ถูก: <span style="color:var(--ok)">${q[2][q[3]]}</span><br>${q[4]}</div>`).join(''):'<div class="note">ถูกทุกข้อ เยี่ยมมาก!</div>'}
+  <p><button onclick="startQ()">ทำข้อสอบใหม่</button></p>`;return}
+ const q=Q.l[Q.i];
+ m.innerHTML=`<h2>แบบทดสอบ</h2><div class="bar"><i style="width:${Q.i/Q.l.length*100}%"></i></div><div class="card"><small>ข้อ ${Q.i+1} จาก ${Q.l.length} · ${q[0]}</small><h3 style="margin-top:4px">${q[1]}</h3><div id="ch">${q[2].map((c,i)=>`<button class="opt" onclick="ans(${i})">${c}</button>`).join('')}</div><div id="ex"></div></div>`}
+function ans(i){const q=Q.l[Q.i],b=document.querySelectorAll('.opt');if(Q.done)return;Q.done=true;
+ b.forEach((x,k)=>{x.disabled=true;if(k===q[3])x.classList.add('ok');else if(k===i)x.classList.add('no')});
+ if(i===q[3])Q.s++;else Q.w.push(q);
+ $('#ex').innerHTML=`<div class="note"><b>${i===q[3]?'ถูกต้อง':'ยังไม่ถูก'}</b> ${q[4]}</div><button onclick="Q.i++;Q.done=false;showQ()">${Q.i+1>=Q.l.length?'ดูผลคะแนน':'ข้อต่อไป'}</button>`}
+
+/* ---------- หน้าต่าง ๆ ---------- */
+function nav(){const cur=location.hash.slice(1)||'home';
+ const it=(h,t)=>`<a href="#${h}" class="${cur===h?'on':''}">${t}</a>`;
+ $('#nv').innerHTML=`<h1>ทบทวนวิทยาศาสตร์ ป.6<small>สอบประเมินผลครั้งที่ 2</small></h1>${it('home','🏠 หน้าแรก')}<div class="g">บทที่ 1 การแยกสาร</div>${T.filter(t=>t.c==1).map(t=>it(t.id,t.t+`<span class="dot">${S.read.includes(t.id)?'✓':''}${S.bm.includes(t.id)?'★':''}</span>`)).join('')}<div class="g">บทที่ 2 แรงและการเคลื่อนที่</div>${T.filter(t=>t.c==2).map(t=>it(t.id,t.t+`<span class="dot">${S.read.includes(t.id)?'✓':''}${S.bm.includes(t.id)?'★':''}</span>`)).join('')}<div class="g">เครื่องมือ</div>${it('formula','📐 รวมสูตร')}${it('quiz','📝 แบบทดสอบ')}${it('words','🔎 คำศัพท์และค้นหา')}
+ <div class="row" style="padding:12px"><button class="sec" onclick="tgl()">🌓 โหมดสี</button><button class="sec" onclick="dlg.showModal()">รีเซ็ต</button></div>`}
+function tgl(){const r=document.documentElement;r.dataset.t=r.dataset.t=='dark'?'light':'dark';S.theme=r.dataset.t;save()}
+function resetAll(){S={read:[],bm:[],hist:[],theme:S.theme};save();dlg.close();route()}
+function tick(id){const i=S.read.indexOf(id);i<0?S.read.push(id):S.read.splice(i,1);save();nav();route()}
+function mark(id){const i=S.bm.indexOf(id);i<0?S.bm.push(id):S.bm.splice(i,1);save();nav();route()}
+function home(){const n=S.read.length,p=Math.round(n/T.length*100),nx=T.find(t=>!S.read.includes(t.id))||T[0];
+ $('#mn').innerHTML=`<h2>วิทยาศาสตร์ ชั้นประถมศึกษาปีที่ 6</h2><p class="en" style="margin:0">การสอบประเมินผลครั้งที่ 2</p>
+ <div class="card"><b>ความคืบหน้า ${p}%</b> (อ่านแล้ว ${n} จาก ${T.length} หัวข้อ)<div class="bar" style="margin:8px 0 14px"><i style="width:${p}%"></i></div>
+ <div>คะแนนแบบทดสอบล่าสุด: <b>${S.last!=null?S.last+'%':'ยังไม่เคยทำ'}</b></div><p><a class="btn" href="#${nx.id}" style="text-decoration:none;display:inline-block">${n?'อ่านต่อ: ':'เริ่มอ่าน: '}${nx.t}</a></p></div>
+ <h3>ทางลัดไปยังบทเรียน</h3><div class="grid">${T.map(t=>`<div class="tile" onclick="location.hash='${t.id}'"><small>บทที่ ${t.c}</small><br><b>${t.t}</b> ${S.read.includes(t.id)?'✓':''}${S.bm.includes(t.id)?'★':''}</div>`).join('')}</div>
+ ${S.bm.length?`<h3>หัวข้อที่ยังไม่เข้าใจ (บุ๊กมาร์ก)</h3>`+S.bm.map(id=>`<a href="#${id}">★ ${T.find(t=>t.id==id).t}</a><br>`).join(''):''}
+ ${S.hist.length?`<h3>ประวัติคะแนน</h3><div class="card">${S.hist.slice(-8).reverse().map(h=>`${h.d}: ${h.s}/${h.n} (${h.p}%)<br>`).join('')}</div>`:''}`}
+function topic(t){$('#mn').innerHTML=`<small>บทที่ ${t.c}</small><h2>${t.t}</h2>${t.b}<div class="row" style="margin-top:20px"><button onclick="tick('${t.id}')">${S.read.includes(t.id)?'✓ อ่านแล้ว (กดเพื่อยกเลิก)':'ทำเครื่องหมายว่าอ่านแล้ว'}</button><button class="sec" onclick="mark('${t.id}')">${S.bm.includes(t.id)?'★ เอาบุ๊กมาร์กออก':'☆ ยังไม่เข้าใจ (บุ๊กมาร์ก)'}</button></div>`;if(t.init)t.init()}
+function formula(){$('#mn').innerHTML=`<h2>รวมสูตร</h2><label class="row"><input type="checkbox" id="dr" onchange="document.querySelectorAll('.fx').forEach(e=>e.style.visibility=this.checked?'hidden':'visible')"> โหมดฝึกจำสูตร (ซ่อนสูตร แตะที่สูตรเพื่อดู)</label>
+ ${FM.map((f,i)=>`<div class="card"><b>${f[0]}</b><br><span class="f fx" onclick="this.style.visibility='visible'" style="cursor:pointer">${f[1]}</span> <button class="sec" onclick="navigator.clipboard&&navigator.clipboard.writeText('${f[1]}');this.textContent='คัดลอกแล้ว'">คัดลอก</button><br>${f[2]}<br><i>ตัวอย่าง: ${f[3]}</i></div>`).join('')}`}
+function words(){$('#mn').innerHTML=`<h2>คำศัพท์และค้นหา</h2><input type="search" id="q" placeholder="ค้นหาคำศัพท์หรือเนื้อหา เช่น แรงพยุง, Rf"><div id="rs"></div>`;
+ const go=()=>{const k=$('#q').value.trim().toLowerCase();
+  const g=GL.filter(w=>!k||(w[0]+w[1]+w[2]).toLowerCase().includes(k));
+  const tp=k?T.filter(t=>(t.t+t.b.replace(/<[^>]+>/g,' ')).toLowerCase().includes(k)):[];
+  $('#rs').innerHTML=(tp.length?`<h3>พบในบทเรียน</h3>`+tp.map(t=>`<a href="#${t.id}">${t.t}</a><br>`).join(''):'')+`<h3>คำศัพท์ (${g.length})</h3><div class="sc"><table><tr><th>English</th><th>ไทย</th><th>ความหมาย</th></tr>${g.map(w=>`<tr><td class="en">${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td></tr>`).join('')}</table></div>`};
+ $('#q').oninput=go;go()}
+function route(){const h=location.hash.slice(1)||'home';clearInterval(bt);nav();document.querySelector('nav').classList.remove('open');
+ const t=T.find(x=>x.id==h);
+ if(t)topic(t);else if(h=='formula')formula();else if(h=='quiz')startQ();else if(h=='words')words();else home();window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script></body></html>
